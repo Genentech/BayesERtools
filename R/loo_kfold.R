@@ -104,7 +104,8 @@ kfold.ermod <- function(x, k = 5, newdata = NULL, seed = NULL, ...) {
   # levels between training and testing data
   data <- data |>
     dplyr::mutate(dplyr::across(dplyr::where(~ !is.numeric(.)), as.factor)) |>
-    dplyr::mutate(.row_orig = dplyr::row_number())
+    # Number rows by position, ignoring any grouping of the data
+    tibble::add_column(.row_orig = seq_len(nrow(data)))
 
   # Determine the model development function based on the class of the ermod
   if (inherits(ermod, "ermod_emax")) {
@@ -143,9 +144,11 @@ kfold.ermod <- function(x, k = 5, newdata = NULL, seed = NULL, ...) {
     ermod_k <- do.call(model_dev_fun, dev_args)
     ersim_k <- sim_er(ermod_k, newdata = test_data)
 
-    d_truth_k <- test_data |>
-      dplyr::select(.row = .row_orig, truth = !!rlang::sym(ermod$var_resp)) |>
-      dplyr::mutate(fold_id = fold_id)
+    d_truth_k <- dplyr::tibble(
+      .row = test_data$.row_orig,
+      truth = test_data[[ermod$var_resp]],
+      fold_id = fold_id
+    )
 
     d_sim_k <- ersim_k |>
       dplyr::ungroup() |>

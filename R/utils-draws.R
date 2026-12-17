@@ -7,23 +7,29 @@
   }
 }
 
-.pp_matrix_to_draws_tbl <- function(mat, newdata, col_name) {
-  n_draws <- nrow(mat)
-  n_obs <- nrow(newdata)
-  draw_rows <- expand.grid(
-    .draw = seq_len(n_draws),
-    .row = seq_len(n_obs)
-  )
-  newdata |>
-    dplyr::mutate(.row = dplyr::row_number()) |>
-    dplyr::left_join(
-      dplyr::tibble(
-        .row = draw_rows$.row,
-        .chain = NA_integer_,
-        .iteration = NA_integer_,
-        .draw = draw_rows$.draw,
-        !!col_name := as.vector(mat)
-      ),
-      by = ".row"
+# Convert draws x observations matrices into a long table with one row per
+# observation and draw. Column j of each matrix corresponds to row j of
+# `newdata`, so rows are repeated in place and the matrix values are placed
+# by position. This does not depend on the grouping of `newdata`.
+#
+# `...` takes named matrices with the same dimensions, e.g.
+# `.epred = mat_epred`, each becoming one column of the output.
+.pp_matrix_to_draws_tbl <- function(newdata, ...) {
+  mats <- list(...)
+  n_draws <- nrow(mats[[1]])
+  for (mat in mats) {
+    stopifnot(
+      nrow(mat) == n_draws,
+      ncol(mat) == nrow(newdata)
     )
+  }
+
+  newdata |>
+    tibble::add_column(.row = seq_len(nrow(newdata))) |>
+    tidyr::uncount(n_draws, .id = ".draw") |>
+    tibble::add_column(
+      .chain = NA_integer_, .iteration = NA_integer_,
+      .before = ".draw"
+    ) |>
+    tibble::add_column(!!!lapply(mats, as.vector))
 }

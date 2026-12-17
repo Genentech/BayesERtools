@@ -87,34 +87,20 @@ sim_er <- function(
   mod <- extract_mod(ermod)
   n_draws_sim <- chech_ndraws(mod, n_draws_sim)
 
-  simdata_epred <-
-    .pp_matrix_to_draws_tbl(
-      .posterior_draws(rstantools::posterior_epred, mod, newdata,
-        n_draws_sim, seed_sample_draws
-      ),
-      newdata, ".epred"
-    )
-  simdata_linpred <-
-    .pp_matrix_to_draws_tbl(
-      .posterior_draws(rstantools::posterior_linpred, mod, newdata,
-        n_draws_sim, seed_sample_draws
-      ),
-      newdata, ".linpred"
-    ) |>
-    dplyr::select(.draw, .row, .linpred)
-  simdata_predicted <-
-    .pp_matrix_to_draws_tbl(
-      .posterior_draws(rstantools::posterior_predict, mod, newdata,
-        n_draws_sim, seed_sample_draws
-      ),
-      newdata, ".prediction"
-    ) |>
-    dplyr::select(.draw, .row, .prediction)
-
+  # The same seed gives the same posterior draws for all three predictions
   simdata <-
-    simdata_epred |>
-    dplyr::left_join(simdata_linpred, by = dplyr::join_by(.draw, .row)) |>
-    dplyr::left_join(simdata_predicted, by = dplyr::join_by(.draw, .row))
+    .pp_matrix_to_draws_tbl(
+      newdata,
+      .epred = .posterior_draws(rstantools::posterior_epred, mod, newdata,
+        n_draws_sim, seed_sample_draws
+      ),
+      .linpred = .posterior_draws(rstantools::posterior_linpred, mod, newdata,
+        n_draws_sim, seed_sample_draws
+      ),
+      .prediction = .posterior_draws(rstantools::posterior_predict, mod,
+        newdata, n_draws_sim, seed_sample_draws
+      )
+    )
 
   if (output_type == "draws") {
     return(new_ersim(
