@@ -132,13 +132,13 @@ ermod_lin
 #>  predictors:   4
 #> ------
 #>             Median MAD_SD
-#> (Intercept)  8.43   5.66 
+#> (Intercept)  8.38   5.43 
 #> AUCss        0.46   0.04 
-#> SEXM        -4.06   2.06 
+#> SEXM        -4.10   2.07 
 #> BAGE         0.50   0.10 
 #> Auxiliary parameter(s):
 #>       Median MAD_SD
-#> sigma 10.50   0.75 
+#> sigma 10.50   0.73 
 #> ------
 #> * For help interpreting the printed output see ?print.stanreg
 #> * For info on the priors used see ?prior_summary.stanreg
