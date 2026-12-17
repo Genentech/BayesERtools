@@ -15,6 +15,7 @@
     .row = seq_len(n_obs)
   )
   newdata |>
+    dplyr::ungroup() |>
     dplyr::mutate(.row = dplyr::row_number()) |>
     dplyr::left_join(
       dplyr::tibble(
