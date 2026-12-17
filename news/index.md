@@ -1,5 +1,16 @@
 # Changelog
 
+## BayesERtools (development version)
+
+### Bug fixes
+
+- [`sim_er()`](https://genentech.github.io/BayesERtools/reference/sim_er.md),
+  [`eval_ermod()`](https://genentech.github.io/BayesERtools/reference/eval_ermod.md)
+  and k-fold cross-validation now give correct results when the data is
+  a grouped data frame. Previously, rows were numbered within each
+  group, so predictions could be matched to the wrong observations
+  (@ZiyanZhuang, \#22).
+
 ## BayesERtools 0.2.8
 
 ### Tests
