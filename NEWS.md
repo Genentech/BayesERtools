@@ -1,4 +1,4 @@
-# BayesERtools (development version)
+# BayesERtools 0.2.8
 
 ## Tests
 
