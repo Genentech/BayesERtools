@@ -229,7 +229,8 @@ extract_var_selected.ermod_cov_sel <- function(x) x$var_selected
 #'  exposure candidate.
 #'
 extract_coef_exp_ci <- function(
-    x, ci_width = 0.95, exp_candidates = FALSE) {
+  x, ci_width = 0.95, exp_candidates = FALSE
+) {
   # Check that input x is linear ermod object
   if (!inherits(x, c("ermod_bin", "ermod_lin"))) {
     stop("extract_coef_exp_ci() only supported for linear models")

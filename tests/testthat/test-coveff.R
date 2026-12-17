@@ -47,17 +47,23 @@ if (.if_run_ex_coveff()) {
   test_that("sim_coveff binary model", {
     expect_equal(coveffsim, coveffsim_2)
     expect_equal(dim(coveffsim), c(14, 12))
-    expect_equal(
-      coveffsim$.odds_ratio,
-      c(
-        0.394045222892321, 1, 4.80902749409125, 0.0814990385480039, 1,
-        11.0151856281521, 0.148013228492832, 1,
-        3.93067614853305, 1, 2.77732164370792, 2.05372376449102, 1, 0.46514853
-      )
-    )
 
     # Test model type attribute
     expect_equal(attr(coveffsim, "model_type"), "binary")
+
+    # Exact MCMC values depend on the StanHeaders version rstanarm was
+    # compiled against (changed with StanHeaders 2.39), so they are checked
+    # in CI but not on CRAN.
+    skip_on_cran()
+    expect_equal(
+      coveffsim$.odds_ratio,
+      c(
+        0.386158191615136, 1, 4.97581630565025, 0.0837263239374908, 1,
+        10.7345325134489, 0.13756448392833, 1,
+        4.14235476608847, 1, 2.64867324948669, 2.19132645642557, 1,
+        0.46648254304493
+      )
+    )
   })
 
   test_that("sim_coveff linear model", {
@@ -106,11 +112,13 @@ if (.if_run_ex_coveff()) {
   test_that("print_coveff binary model", {
     table_coveff <- print_coveff(coveffsim)
 
+    # Exact MCMC values: checked in CI but not on CRAN (see above)
+    skip_on_cran()
     expect_equal(
       table_coveff$`Odds ratio`,
       c(
-        "0.394", "1", "4.81", "0.0815", "1", "11.0", "0.148", "1", "3.93",
-        "1", "2.78", "2.05", "1", "0.465"
+        "0.386", "1", "4.98", "0.0837", "1", "10.7", "0.138", "1", "4.14",
+        "1", "2.65", "2.19", "1", "0.466"
       )
     )
   })
@@ -118,10 +126,12 @@ if (.if_run_ex_coveff()) {
   test_that("print_coveff linear model", {
     table_coveff_lin <- print_coveff(coveffsim_lin)
 
+    # Exact MCMC values: checked in CI but not on CRAN (see above)
+    skip_on_cran()
     expect_equal(
       table_coveff_lin$`Response difference`,
       c(
-        "−20.5", "0", "20.5", "0", "−4.04", "−8.50", "0", "8.34"
+        "−20.5", "0", "20.5", "0", "−4.12", "−8.55", "0", "8.39"
       )
     )
   })

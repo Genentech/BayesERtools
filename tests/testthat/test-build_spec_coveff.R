@@ -58,24 +58,28 @@ if (.if_run_ex_coveff()) {
 
 
   test_that("sim with modified spec", {
+    # Exact MCMC values depend on the StanHeaders version rstanarm was
+    # compiled against (changed with StanHeaders 2.39), so they are checked
+    # in CI but not on CRAN.
+    skip_on_cran()
     expect_equal(coveffsim1$.odds_ratio,
       c(
-        0.5362096, 1, 4.1778986, 1, 0.2176921, 0.9138167, 3.8359728, 1,
-        1.0926579, 1.8544957, 1
+        0.5337321, 1, 4.2225249, 1, 0.2188022, 0.9140915, 3.8188067, 1,
+        1.0776450, 1.8428154, 1
       ),
       tolerance = 1e-6
     )
     expect_equal(coveffsim2$.odds_ratio,
       c(
-        0.5362096, 1, 4.1778986, 0.2382229, 1, 4.1977486, 1, 1.8544957,
-        1.0926579
+        0.5337321, 1, 4.2225249, 0.2393657, 1, 4.1777073, 1, 1.8428154,
+        1.0776450
       ),
       tolerance = 1e-6
     )
     expect_equal(coveffsim3$.odds_ratio,
       c(
-        0.5362096, 1, 4.1778986, 0.2242438, 1, 3.8026690, 1, 1.7090927,
-        0.9151996
+        0.5337321, 1, 4.2225249, 0.2253650, 1, 3.7857620, 1, 1.6955423,
+        0.9279494
       ),
       tolerance = 1e-6
     )

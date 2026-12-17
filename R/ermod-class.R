@@ -10,12 +10,13 @@
 #' @param var_exposure Name of the exposure variable
 #' @param var_cov Name of the covariate variable
 new_ermod_lin <- function(
-    mod,
-    data,
-    var_resp = character(),
-    var_exposure = character(),
-    var_cov = NULL,
-    input_args = list()) {
+  mod,
+  data,
+  var_resp = character(),
+  var_exposure = character(),
+  var_cov = NULL,
+  input_args = list()
+) {
   coef_exp_draws <- .get_coef_exp_draws(mod, var_exposure)
 
   check_input_new_ermod(
@@ -62,17 +63,18 @@ new_ermod_lin_exp_sel <- function(l_ermod_exp_sel) {
 #' @rdname ermod_lin-class
 #' @noRd
 new_ermod_lin_cov_sel <- function(
-    mod,
-    data,
-    var_resp = character(),
-    var_exposure = character(),
-    var_cov_candidates = character(),
-    var_cov = NULL,
-    var_selected = character(),
-    cv_method = c("LOO", "kfold"),
-    cvvs = NULL,
-    rk = NULL,
-    input_args = list()) {
+  mod,
+  data,
+  var_resp = character(),
+  var_exposure = character(),
+  var_cov_candidates = character(),
+  var_cov = NULL,
+  var_selected = character(),
+  cv_method = c("LOO", "kfold"),
+  cvvs = NULL,
+  rk = NULL,
+  input_args = list()
+) {
   cv_method <- match.arg(cv_method)
   coef_exp_draws <- .get_coef_exp_draws(mod, var_exposure)
 
@@ -116,12 +118,13 @@ new_ermod_lin_cov_sel <- function(
 #' @param var_exposure Name of the exposure variable
 #' @param var_cov Name of the covariate variable
 new_ermod_bin <- function(
-    mod,
-    data,
-    var_resp = character(),
-    var_exposure = character(),
-    var_cov = NULL,
-    input_args = list()) {
+  mod,
+  data,
+  var_resp = character(),
+  var_exposure = character(),
+  var_cov = NULL,
+  input_args = list()
+) {
   coef_exp_draws <- .get_coef_exp_draws(mod, var_exposure)
 
   check_input_new_ermod(
@@ -167,17 +170,18 @@ new_ermod_bin_exp_sel <- function(l_ermod_exp_sel) {
 #' @rdname ermod_bin-class
 #' @noRd
 new_ermod_bin_cov_sel <- function(
-    mod,
-    data,
-    var_resp = character(),
-    var_exposure = character(),
-    var_cov_candidates = character(),
-    var_cov = NULL,
-    var_selected = character(),
-    cv_method = c("LOO", "kfold"),
-    cvvs = NULL,
-    rk = NULL,
-    input_args = list()) {
+  mod,
+  data,
+  var_resp = character(),
+  var_exposure = character(),
+  var_cov_candidates = character(),
+  var_cov = NULL,
+  var_selected = character(),
+  cv_method = c("LOO", "kfold"),
+  cvvs = NULL,
+  rk = NULL,
+  input_args = list()
+) {
   cv_method <- match.arg(cv_method)
 
   coef_exp_draws <- .get_coef_exp_draws(mod, var_exposure)
@@ -222,12 +226,13 @@ new_ermod_bin_cov_sel <- function(
 #' @param var_exposure Name of the exposure variable
 #' @param l_var_cov List of the covariate variables
 new_ermod_emax <- function(
-    mod,
-    data,
-    var_resp = character(),
-    var_exposure = character(),
-    l_var_cov = NULL,
-    input_args = list()) {
+  mod,
+  data,
+  var_resp = character(),
+  var_exposure = character(),
+  l_var_cov = NULL,
+  input_args = list()
+) {
   check_input_new_ermod(
     mod = mod, data = data, var_resp = var_resp, var_exposure = var_exposure,
     l_var_cov = l_var_cov, basemodclass = "stanemax"
@@ -273,12 +278,13 @@ new_ermod_emax_exp_sel <- function(l_ermod_exp_sel) {
 #' @param var_exposure Name of the exposure variable
 #' @param l_var_cov List of the covariate variables
 new_ermod_bin_emax <- function(
-    mod,
-    data,
-    var_resp = character(),
-    var_exposure = character(),
-    l_var_cov = NULL,
-    input_args = list()) {
+  mod,
+  data,
+  var_resp = character(),
+  var_exposure = character(),
+  l_var_cov = NULL,
+  input_args = list()
+) {
   check_input_new_ermod(
     mod = mod, data = data, var_resp = var_resp, var_exposure = var_exposure,
     l_var_cov = l_var_cov, basemodclass = "stanemaxbin"
@@ -318,21 +324,22 @@ new_ermod_bin_emax_exp_sel <- function(l_ermod_exp_sel) {
 # utils -----------------------------------------------------------------------
 
 check_input_new_ermod <- function(
-    mod,
-    data,
-    var_resp = character(),
-    var_exposure = character(),
-    var_exp_candidates = character(),
-    var_cov_candidates = character(),
-    var_cov = character(),
-    l_var_cov = NULL,
-    var_selected = character(),
-    l_mod_exposures = NULL,
-    cvvs = NULL,
-    rk = NULL,
-    input_args = list(),
-    coef_exp_draws = NULL,
-    basemodclass = "stanreg") {
+  mod,
+  data,
+  var_resp = character(),
+  var_exposure = character(),
+  var_exp_candidates = character(),
+  var_cov_candidates = character(),
+  var_cov = character(),
+  l_var_cov = NULL,
+  var_selected = character(),
+  l_mod_exposures = NULL,
+  cvvs = NULL,
+  rk = NULL,
+  input_args = list(),
+  coef_exp_draws = NULL,
+  basemodclass = "stanreg"
+) {
   stopifnot(inherits(mod, basemodclass))
   stopifnot(is.data.frame(data))
   stopifnot(is.character(var_resp))

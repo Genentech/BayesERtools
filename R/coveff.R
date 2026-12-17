@@ -45,10 +45,11 @@
 #' }
 #'
 sim_coveff <- function(
-    ermod, data = NULL, spec_coveff = NULL,
-    output_type = "median_qi",
-    qi_width = 0.9,
-    qi_width_cov = 0.9) {
+  ermod, data = NULL, spec_coveff = NULL,
+  output_type = "median_qi",
+  qi_width = 0.9,
+  qi_width_cov = 0.9
+) {
   stopifnot(inherits(ermod, "ermod"))
   output_type <- match.arg(output_type)
 
@@ -187,9 +188,10 @@ plot_coveff <- function(x, ...) UseMethod("plot_coveff")
 #' @export
 #' @rdname plot_coveff
 plot_coveff.ermod <- function(
-    x, data = NULL, spec_coveff = NULL,
-    qi_width = 0.9,
-    qi_width_cov = 0.9, ...) {
+  x, data = NULL, spec_coveff = NULL,
+  qi_width = 0.9,
+  qi_width_cov = 0.9, ...
+) {
   coveffsim <- sim_coveff(
     ermod = x, data = data, spec_coveff = spec_coveff,
     output_type = "median_qi", qi_width = qi_width,
@@ -322,7 +324,8 @@ plot_coveff.coveffsim <- function(x, ...) {
 #' }
 #'
 print_coveff <- function(
-    coveffsim, n_sigfig = 3, use_seps = TRUE, drop_trailing_dec_mark = TRUE) {
+  coveffsim, n_sigfig = 3, use_seps = TRUE, drop_trailing_dec_mark = TRUE
+) {
   rlang::check_installed("gt")
 
   # Get model information from attributes
