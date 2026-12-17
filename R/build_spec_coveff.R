@@ -60,12 +60,13 @@ NULL
 #'   variable (FALSE).
 #'
 build_spec_coveff <- function(
-    ermod,
-    data = NULL,
-    qi_width_cov = 0.9,
-    n_sigfig = 3,
-    use_seps = TRUE,
-    drop_trailing_dec_mark = TRUE) {
+  ermod,
+  data = NULL,
+  qi_width_cov = 0.9,
+  n_sigfig = 3,
+  use_seps = TRUE,
+  drop_trailing_dec_mark = TRUE
+) {
   stopifnot(inherits(ermod, "ermod"))
   if (is.null(data)) {
     data <- ermod$data
@@ -130,9 +131,10 @@ build_spec_coveff <- function(
 
 
 calc_summary_col <- function(
-    x, col_name, var_order, qi_width_cov = 0.9,
-    n_sigfig = 3, use_seps = TRUE,
-    drop_trailing_dec_mark = TRUE) {
+  x, col_name, var_order, qi_width_cov = 0.9,
+  n_sigfig = 3, use_seps = TRUE,
+  drop_trailing_dec_mark = TRUE
+) {
   if (is.numeric(x)) {
     calc_summary_col_cont(x,
       qi_width_cov = qi_width_cov,
@@ -147,8 +149,9 @@ calc_summary_col <- function(
 }
 
 calc_summary_col_cont <- function(
-    x, qi_width_cov = 0.9, n_sigfig = 3,
-    use_seps = TRUE, drop_trailing_dec_mark = TRUE) {
+  x, qi_width_cov = 0.9, n_sigfig = 3,
+  use_seps = TRUE, drop_trailing_dec_mark = TRUE
+) {
   rlang::check_installed("gt")
 
   summary_col_cont <-
@@ -267,10 +270,11 @@ add_ordinal_suffix <- function(x) {
 #' }
 #'
 build_spec_coveff_one_variable <- function(
-    var_name, values_vec,
-    var_label = NULL,
-    qi_width_cov = 0.9, n_sigfig = 3, use_seps = TRUE,
-    drop_trailing_dec_mark = TRUE, show_ref_value = TRUE) {
+  var_name, values_vec,
+  var_label = NULL,
+  qi_width_cov = 0.9, n_sigfig = 3, use_seps = TRUE,
+  drop_trailing_dec_mark = TRUE, show_ref_value = TRUE
+) {
   stopifnot(is.vector(values_vec))
 
   spec_one_var <-
@@ -309,8 +313,9 @@ build_spec_coveff_one_variable <- function(
 #' the reference calculation for the forest plot is also done with the one
 #' in spec_new.
 replace_spec_coveff <- function(
-    spec_orig, spec_new,
-    replace_ref_value = FALSE) {
+  spec_orig, spec_new,
+  replace_ref_value = FALSE
+) {
   stopifnot(inherits(spec_orig, "data.frame"))
   stopifnot(inherits(spec_new, "data.frame"))
 

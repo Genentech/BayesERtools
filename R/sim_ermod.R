@@ -60,13 +60,14 @@
 #' }
 #'
 sim_er <- function(
-    ermod,
-    newdata = NULL,
-    n_draws_sim = NULL,
-    seed_sample_draws = NULL,
-    output_type = c("draws", "median_qi"),
-    qi_width = 0.95,
-    .nrow_cov_data = NULL) {
+  ermod,
+  newdata = NULL,
+  n_draws_sim = NULL,
+  seed_sample_draws = NULL,
+  output_type = c("draws", "median_qi"),
+  qi_width = 0.95,
+  .nrow_cov_data = NULL
+) {
   stopifnot(inherits(ermod, "ermod"))
   output_type <- match.arg(output_type)
 
@@ -191,13 +192,14 @@ sim_er <- function(
 #' }
 #'
 sim_er_new_exp <- function(
-    ermod,
-    exposure_to_sim_vec = NULL,
-    data_cov = NULL,
-    n_draws_sim = NULL,
-    seed_sample_draws = NULL,
-    output_type = c("draws", "median_qi"),
-    qi_width = 0.95) {
+  ermod,
+  exposure_to_sim_vec = NULL,
+  data_cov = NULL,
+  n_draws_sim = NULL,
+  seed_sample_draws = NULL,
+  output_type = c("draws", "median_qi"),
+  qi_width = 0.95
+) {
   stopifnot(inherits(ermod, "ermod"))
   output_type <- match.arg(output_type)
 
@@ -251,14 +253,15 @@ sim_er_new_exp <- function(
 #' Particularly useful for plotting the exposure-response curve.
 #'
 sim_er_curve <- function(
-    ermod,
-    exposure_range = NULL,
-    num_exposures = 51,
-    data_cov = NULL,
-    n_draws_sim = NULL,
-    seed_sample_draws = NULL,
-    output_type = c("draws", "median_qi"),
-    qi_width = 0.95) {
+  ermod,
+  exposure_range = NULL,
+  num_exposures = 51,
+  data_cov = NULL,
+  n_draws_sim = NULL,
+  seed_sample_draws = NULL,
+  output_type = c("draws", "median_qi"),
+  qi_width = 0.95
+) {
   if (is.null(exposure_range)) {
     exposure_range <-
       range(extract_data(ermod)[[extract_var_exposure(ermod)]])
@@ -340,14 +343,15 @@ sim_er_curve <- function(
 #' }
 #'
 sim_er_new_exp_marg <- function(
-    ermod,
-    exposure_to_sim_vec = NULL,
-    data_cov = extract_data(ermod),
-    n_subj_sim = 100,
-    n_draws_sim = 500,
-    seed_sample_draws = NULL,
-    output_type = c("draws", "median_qi"),
-    qi_width = 0.95) {
+  ermod,
+  exposure_to_sim_vec = NULL,
+  data_cov = extract_data(ermod),
+  n_subj_sim = 100,
+  n_draws_sim = 500,
+  seed_sample_draws = NULL,
+  output_type = c("draws", "median_qi"),
+  qi_width = 0.95
+) {
   stopifnot(inherits(ermod, "ermod"))
   stopifnot(!is.null(data_cov))
   output_type <- match.arg(output_type)
@@ -436,15 +440,16 @@ sim_er_new_exp_marg <- function(
 #' responses. Particularly useful for plotting the exposure-response curve.
 #'
 sim_er_curve_marg <- function(
-    ermod,
-    exposure_range = NULL,
-    num_exposures = 51,
-    data_cov = extract_data(ermod),
-    n_subj_sim = 100,
-    n_draws_sim = 500,
-    seed_sample_draws = NULL,
-    output_type = c("draws", "median_qi"),
-    qi_width = 0.95) {
+  ermod,
+  exposure_range = NULL,
+  num_exposures = 51,
+  data_cov = extract_data(ermod),
+  n_subj_sim = 100,
+  n_draws_sim = 500,
+  seed_sample_draws = NULL,
+  output_type = c("draws", "median_qi"),
+  qi_width = 0.95
+) {
   if (is.null(exposure_range)) {
     exposure_range <-
       range(extract_data(ermod)[[extract_var_exposure(ermod)]])

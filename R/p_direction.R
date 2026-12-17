@@ -48,12 +48,13 @@
 #' }
 #'
 p_direction.ermod_bin <- function(
-    x,
-    null = 0,
-    as_p = FALSE,
-    as_num = FALSE,
-    direction = "two-sided",
-    ...) {
+  x,
+  null = 0,
+  as_p = FALSE,
+  as_num = FALSE,
+  direction = "two-sided",
+  ...
+) {
   if (as_p && !as_num) {
     stop("as_p = TRUE only works when as_num = TRUE")
   }

@@ -48,9 +48,10 @@
 #' }
 #'
 eval_ermod <- function(
-    ermod, eval_type = c("training", "kfold", "test"),
-    newdata = NULL, summary_method = c("median", "mean"),
-    k = 5, seed_kfold = NULL) {
+  ermod, eval_type = c("training", "kfold", "test"),
+  newdata = NULL, summary_method = c("median", "mean"),
+  k = 5, seed_kfold = NULL
+) {
   rlang::check_installed("yardstick")
 
   eval_type <- match.arg(eval_type)

@@ -34,15 +34,16 @@
 #' }
 #'
 dev_ermod_bin <- function(
-    data,
-    var_resp,
-    var_exposure,
-    var_cov = NULL,
-    prior = rstanarm::default_prior_coef(stats::binomial()),
-    prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000) {
+  data,
+  var_resp,
+  var_exposure,
+  var_cov = NULL,
+  prior = rstanarm::default_prior_coef(stats::binomial()),
+  prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000
+) {
   stopifnot(verbosity_level %in% c(0, 1, 2, 3))
   refresh <- dplyr::if_else(verbosity_level >= 3, iter %/% 4, 0)
 
@@ -119,14 +120,15 @@ dev_ermod_bin <- function(
 #' }
 #'
 dev_ermod_bin_exp_sel <- function(
-    data,
-    var_resp,
-    var_exp_candidates,
-    prior = rstanarm::default_prior_coef(stats::binomial()),
-    prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000) {
+  data,
+  var_resp,
+  var_exp_candidates,
+  prior = rstanarm::default_prior_coef(stats::binomial()),
+  prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000
+) {
   fun_dev_ermod <-
     purrr::partial(
       dev_ermod_bin,
@@ -191,20 +193,21 @@ dev_ermod_bin_exp_sel <- function(
 #' }
 #'
 dev_ermod_bin_cov_sel <- function(
-    data,
-    var_resp,
-    var_exposure,
-    var_cov_candidates,
-    cv_method = c("LOO", "kfold"),
-    k = 5,
-    validate_search = FALSE,
-    nterms_max = NULL,
-    .reduce_obj_size = TRUE,
-    prior = rstanarm::default_prior_coef(stats::binomial()),
-    prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000) {
+  data,
+  var_resp,
+  var_exposure,
+  var_cov_candidates,
+  cv_method = c("LOO", "kfold"),
+  k = 5,
+  validate_search = FALSE,
+  nterms_max = NULL,
+  .reduce_obj_size = TRUE,
+  prior = rstanarm::default_prior_coef(stats::binomial()),
+  prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000
+) {
   fun_dev_ermod <-
     purrr::partial(
       dev_ermod_bin,
@@ -265,16 +268,17 @@ dev_ermod_bin_cov_sel <- function(
 #' }
 #'
 dev_ermod_lin <- function(
-    data,
-    var_resp,
-    var_exposure,
-    var_cov = NULL,
-    prior = rstanarm::default_prior_coef(stats::binomial()),
-    prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
-    prior_aux = rstanarm::exponential(autoscale = TRUE),
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000) {
+  data,
+  var_resp,
+  var_exposure,
+  var_cov = NULL,
+  prior = rstanarm::default_prior_coef(stats::binomial()),
+  prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
+  prior_aux = rstanarm::exponential(autoscale = TRUE),
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000
+) {
   stopifnot(verbosity_level %in% c(0, 1, 2, 3))
   refresh <- dplyr::if_else(verbosity_level >= 3, iter %/% 4, 0)
 
@@ -337,15 +341,16 @@ dev_ermod_lin <- function(
 #' }
 #'
 dev_ermod_lin_exp_sel <- function(
-    data,
-    var_resp,
-    var_exp_candidates,
-    prior = rstanarm::default_prior_coef(stats::binomial()),
-    prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
-    prior_aux = rstanarm::exponential(autoscale = TRUE),
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000) {
+  data,
+  var_resp,
+  var_exp_candidates,
+  prior = rstanarm::default_prior_coef(stats::binomial()),
+  prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
+  prior_aux = rstanarm::exponential(autoscale = TRUE),
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000
+) {
   fun_dev_ermod <-
     purrr::partial(
       dev_ermod_lin,
@@ -386,21 +391,22 @@ dev_ermod_lin_exp_sel <- function(
 #' }
 #'
 dev_ermod_lin_cov_sel <- function(
-    data,
-    var_resp,
-    var_exposure,
-    var_cov_candidates,
-    cv_method = c("LOO", "kfold"),
-    k = 5,
-    validate_search = FALSE,
-    nterms_max = NULL,
-    .reduce_obj_size = TRUE,
-    prior = rstanarm::default_prior_coef(stats::binomial()),
-    prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
-    prior_aux = rstanarm::exponential(autoscale = TRUE),
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000) {
+  data,
+  var_resp,
+  var_exposure,
+  var_cov_candidates,
+  cv_method = c("LOO", "kfold"),
+  k = 5,
+  validate_search = FALSE,
+  nterms_max = NULL,
+  .reduce_obj_size = TRUE,
+  prior = rstanarm::default_prior_coef(stats::binomial()),
+  prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
+  prior_aux = rstanarm::exponential(autoscale = TRUE),
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000
+) {
   fun_dev_ermod <-
     purrr::partial(
       dev_ermod_lin,
@@ -459,9 +465,10 @@ get_exp_metric_order <- function(comp_exposures) {
 }
 
 .dev_ermod_exp_sel <- function(
-    data, var_resp, var_exp_candidates,
-    verbosity_level = 1, chains = 4, iter = 2000,
-    fun_dev_ermod) {
+  data, var_resp, var_exp_candidates,
+  verbosity_level = 1, chains = 4, iter = 2000,
+  fun_dev_ermod
+) {
   stopifnot(verbosity_level %in% c(0, 1, 2, 3))
 
   verbose <- dplyr::if_else(verbosity_level == 2, TRUE, FALSE)
@@ -524,23 +531,24 @@ get_exp_metric_order <- function(comp_exposures) {
 
 
 .dev_ermod_cov_sel <- function(
-    data,
-    var_resp,
-    var_exposure,
-    var_cov_candidates,
-    cv_method = c("LOO", "kfold"),
-    k = 5,
-    validate_search = FALSE,
-    nterms_max = NULL,
-    .reduce_obj_size = TRUE,
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000,
-    fun_dev_ermod,
-    fun_family,
-    prior = rstanarm::default_prior_coef(stats::binomial()),
-    prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
-    prior_aux = rstanarm::exponential(autoscale = TRUE)) {
+  data,
+  var_resp,
+  var_exposure,
+  var_cov_candidates,
+  cv_method = c("LOO", "kfold"),
+  k = 5,
+  validate_search = FALSE,
+  nterms_max = NULL,
+  .reduce_obj_size = TRUE,
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000,
+  fun_dev_ermod,
+  fun_family,
+  prior = rstanarm::default_prior_coef(stats::binomial()),
+  prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
+  prior_aux = rstanarm::exponential(autoscale = TRUE)
+) {
   stopifnot(verbosity_level %in% c(0, 1, 2, 3))
 
   rlang::check_installed("projpred")
@@ -640,12 +648,13 @@ NULL
 #' [.dev_ermod_refmodel()]: The reference model object that can be used
 #' for variable selection.
 .dev_ermod_refmodel <- function(
-    data, var_resp, var_exposure, var_cov_candidates,
-    verbosity_level = 1, chains = 4, iter = 2000,
-    fun_family = quote(stats::binomial()),
-    prior = rstanarm::default_prior_coef(stats::binomial()),
-    prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
-    prior_aux = rstanarm::exponential(autoscale = TRUE)) {
+  data, var_resp, var_exposure, var_cov_candidates,
+  verbosity_level = 1, chains = 4, iter = 2000,
+  fun_family = quote(stats::binomial()),
+  prior = rstanarm::default_prior_coef(stats::binomial()),
+  prior_intercept = rstanarm::default_prior_intercept(stats::binomial()),
+  prior_aux = rstanarm::exponential(autoscale = TRUE)
+) {
   stopifnot(verbosity_level %in% c(0, 1, 2, 3))
   refresh <- dplyr::if_else(verbosity_level >= 3, iter %/% 4, 0)
 
@@ -691,13 +700,14 @@ NULL
 #' @return
 #' [.select_cov_projpred()]: The selected variables
 .select_cov_projpred <- function(
-    refm_obj, var_exposure, var_cov_candidates,
-    nterms_max = NULL,
-    cv_method = c("LOO", "kfold"),
-    k = 5,
-    .reduce_obj_size = TRUE,
-    validate_search = FALSE,
-    verbosity_level = 1) {
+  refm_obj, var_exposure, var_cov_candidates,
+  nterms_max = NULL,
+  cv_method = c("LOO", "kfold"),
+  k = 5,
+  .reduce_obj_size = TRUE,
+  validate_search = FALSE,
+  verbosity_level = 1
+) {
   cv_method <- match.arg(cv_method)
   stopifnot(verbosity_level %in% c(0, 1, 2, 3))
 
@@ -775,9 +785,10 @@ NULL
 }
 
 check_data_columns <- function(
-    data, var_resp = NULL, var_exp_candidates = NULL,
-    var_exposure = NULL, var_cov_candidates = NULL, var_cov = NULL,
-    is_binary = FALSE) {
+  data, var_resp = NULL, var_exp_candidates = NULL,
+  var_exposure = NULL, var_cov_candidates = NULL, var_cov = NULL,
+  is_binary = FALSE
+) {
   if (!is.data.frame(data)) {
     stop("data should be a data frame")
   }

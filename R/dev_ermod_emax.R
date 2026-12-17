@@ -51,18 +51,19 @@
 #' }
 #'
 dev_ermod_emax <- function(
-    data,
-    var_resp,
-    var_exposure,
-    l_var_cov = NULL,
-    gamma_fix = 1,
-    e0_fix = NULL,
-    emax_fix = NULL,
-    priors = NULL,
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000,
-    seed = sample.int(.Machine$integer.max, 1)) {
+  data,
+  var_resp,
+  var_exposure,
+  l_var_cov = NULL,
+  gamma_fix = 1,
+  e0_fix = NULL,
+  emax_fix = NULL,
+  priors = NULL,
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000,
+  seed = sample.int(.Machine$integer.max, 1)
+) {
   input_args <- capture_selected_args(
     c(
       "gamma_fix", "e0_fix", "emax_fix",
@@ -139,17 +140,18 @@ dev_ermod_emax <- function(
 #' }
 #'
 dev_ermod_emax_exp_sel <- function(
-    data,
-    var_resp,
-    var_exp_candidates,
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000,
-    gamma_fix = 1,
-    e0_fix = NULL,
-    emax_fix = NULL,
-    priors = NULL,
-    seed = sample.int(.Machine$integer.max, 1)) {
+  data,
+  var_resp,
+  var_exp_candidates,
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000,
+  gamma_fix = 1,
+  e0_fix = NULL,
+  emax_fix = NULL,
+  priors = NULL,
+  seed = sample.int(.Machine$integer.max, 1)
+) {
   fun_dev_ermod <-
     purrr::partial(
       dev_ermod_emax,
@@ -201,18 +203,19 @@ dev_ermod_emax_exp_sel <- function(
 #' }
 #'
 dev_ermod_bin_emax <- function(
-    data,
-    var_resp,
-    var_exposure,
-    l_var_cov = NULL,
-    gamma_fix = 1,
-    e0_fix = NULL,
-    emax_fix = NULL,
-    priors = NULL,
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000,
-    seed = sample.int(.Machine$integer.max, 1)) {
+  data,
+  var_resp,
+  var_exposure,
+  l_var_cov = NULL,
+  gamma_fix = 1,
+  e0_fix = NULL,
+  emax_fix = NULL,
+  priors = NULL,
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000,
+  seed = sample.int(.Machine$integer.max, 1)
+) {
   # Warn when e0_fix is set
   if (!is.null(e0_fix) && e0_fix == 0) {
     warning(
@@ -308,17 +311,18 @@ dev_ermod_bin_emax <- function(
 #' }
 #'
 dev_ermod_bin_emax_exp_sel <- function(
-    data,
-    var_resp,
-    var_exp_candidates,
-    verbosity_level = 1,
-    chains = 4,
-    iter = 2000,
-    gamma_fix = 1,
-    e0_fix = NULL,
-    emax_fix = NULL,
-    priors = NULL,
-    seed = sample.int(.Machine$integer.max, 1)) {
+  data,
+  var_resp,
+  var_exp_candidates,
+  verbosity_level = 1,
+  chains = 4,
+  iter = 2000,
+  gamma_fix = 1,
+  e0_fix = NULL,
+  emax_fix = NULL,
+  priors = NULL,
+  seed = sample.int(.Machine$integer.max, 1)
+) {
   fun_dev_ermod <-
     purrr::partial(
       dev_ermod_bin_emax,

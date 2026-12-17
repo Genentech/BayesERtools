@@ -90,14 +90,15 @@ plot_er <- function(x, ...) {
 #' @export
 #' @rdname plot_er
 plot_er.ersim_med_qi <- function(
-    x,
-    show_orig_data = FALSE,
-    show_coef_exp = FALSE,
-    show_caption = FALSE,
-    options_orig_data = list(),
-    options_coef_exp = list(),
-    options_caption = list(),
-    ...) {
+  x,
+  show_orig_data = FALSE,
+  show_coef_exp = FALSE,
+  show_caption = FALSE,
+  options_orig_data = list(),
+  options_coef_exp = list(),
+  options_caption = list(),
+  ...
+) {
   options_orig_data <-
     utils::modifyList(
       list(
@@ -361,8 +362,9 @@ plot_er.ersim_med_qi <- function(
 
 
 .build_caption <- function(
-    x, show_orig_data, show_coef_exp,
-    options_orig_data, options_coef_exp, options_caption) {
+  x, show_orig_data, show_coef_exp,
+  options_orig_data, options_coef_exp, options_caption
+) {
   qi_width_sim <- attr(x, "qi_width")
 
   # Base caption line
@@ -401,7 +403,8 @@ plot_er.ersim_med_qi <- function(
 }
 
 .plot_er_binary <- function(
-    gg, x, origdata, show_orig_data, options_orig_data) {
+  gg, x, origdata, show_orig_data, options_orig_data
+) {
   var_resp <- extract_var_resp(x)
   var_exposure <- extract_var_exposure(x)
 
@@ -505,7 +508,8 @@ plot_er.ersim_med_qi <- function(
 }
 
 .plot_er_continuous <- function(
-    gg, x, origdata, show_orig_data, options_orig_data) {
+  gg, x, origdata, show_orig_data, options_orig_data
+) {
   var_resp <- extract_var_resp(x)
   var_exposure <- extract_var_exposure(x)
 
@@ -546,15 +550,16 @@ plot_er.ersim_med_qi <- function(
 #' @export
 #' @rdname plot_er
 plot_er.ersim <- function(
-    x,
-    show_orig_data = FALSE,
-    show_coef_exp = FALSE,
-    show_caption = FALSE,
-    options_orig_data = list(),
-    options_coef_exp = list(),
-    options_caption = list(),
-    qi_width_sim = 0.95,
-    ...) {
+  x,
+  show_orig_data = FALSE,
+  show_coef_exp = FALSE,
+  show_caption = FALSE,
+  options_orig_data = list(),
+  options_coef_exp = list(),
+  options_caption = list(),
+  qi_width_sim = 0.95,
+  ...
+) {
   ersim_med_qi <- calc_ersim_med_qi(x, qi_width = qi_width_sim)
 
   plot_er(
@@ -587,20 +592,21 @@ plot_er.ersim <- function(
 #' Number of exposure values to simulate.
 #'
 plot_er.ermod <- function(
-    x,
-    show_orig_data = FALSE,
-    show_coef_exp = FALSE,
-    show_caption = FALSE,
-    options_orig_data = list(),
-    options_coef_exp = list(),
-    options_caption = list(),
-    n_draws_sim = if (marginal) 200 else NULL,
-    seed_sample_draws = NULL,
-    marginal = FALSE,
-    exposure_range = NULL,
-    num_exposures = 51,
-    qi_width_sim = 0.95,
-    ...) {
+  x,
+  show_orig_data = FALSE,
+  show_coef_exp = FALSE,
+  show_caption = FALSE,
+  options_orig_data = list(),
+  options_coef_exp = list(),
+  options_caption = list(),
+  n_draws_sim = if (marginal) 200 else NULL,
+  seed_sample_draws = NULL,
+  marginal = FALSE,
+  exposure_range = NULL,
+  num_exposures = 51,
+  qi_width_sim = 0.95,
+  ...
+) {
   if (!marginal && !is.null(extract_var_cov(x))) {
     stop(
       "Model has covariate(s), and you cannot use this function directly ",
@@ -741,21 +747,22 @@ plot_er.ermod <- function(
 #' }
 #'
 plot_er_gof <- function(
-    x, add_boxplot = !is.null(var_group),
-    boxplot_height = 0.15,
-    show_boxplot_y_title = FALSE,
-    var_group = NULL,
-    n_bins = 4,
-    bin_breaks = NULL,
-    qi_width_obs = 0.95,
-    show_coef_exp = FALSE,
-    coef_pos_x = NULL,
-    coef_pos_y = NULL,
-    coef_size = 4,
-    qi_width_coef = 0.95,
-    qi_width_sim = 0.95,
-    show_caption = TRUE,
-    return_components = FALSE) {
+  x, add_boxplot = !is.null(var_group),
+  boxplot_height = 0.15,
+  show_boxplot_y_title = FALSE,
+  var_group = NULL,
+  n_bins = 4,
+  bin_breaks = NULL,
+  qi_width_obs = 0.95,
+  show_coef_exp = FALSE,
+  coef_pos_x = NULL,
+  coef_pos_y = NULL,
+  coef_size = 4,
+  qi_width_coef = 0.95,
+  qi_width_sim = 0.95,
+  show_caption = TRUE,
+  return_components = FALSE
+) {
   plot_er(
     x,
     show_orig_data = TRUE,
