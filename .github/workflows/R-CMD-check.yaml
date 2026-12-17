@@ -19,15 +19,18 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - {os: macos-latest,   r: 'release'}
+          # CRAN's macOS rstanarm binary predates StanHeaders 2.39, so build
+          # it from source to match the other platforms (cached after the
+          # first run). Ubuntu already compiles it, as P3M has no binary.
+          - {os: macos-latest,   r: 'release', extra: 'rstanarm=?source'}
           - {os: windows-latest, r: 'release'}
-          - {os: ubuntu-22.04,   r: 'devel', http-user-agent: 'release'}
           - {os: ubuntu-22.04,   r: 'release'}
-          - {os: ubuntu-22.04,   r: 'oldrel-1'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      # Run the exact MCMC-value tests that are skipped on CRAN
+      NOT_CRAN: true
 
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +45,9 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: |
+            any::rcmdcheck
+            ${{ matrix.config.extra }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2

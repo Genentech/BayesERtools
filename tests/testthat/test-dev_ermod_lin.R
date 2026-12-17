@@ -216,17 +216,6 @@ mod_mtcars <- dev_ermod_bin(
 
 test_that("Exposure metrics selection", {
   expect_equal(extract_var_exposure(ermod_bin_exp_sel), "AUCss_1000")
-  if ("model" %in% colnames(extract_exp_sel_comp(ermod_bin_exp_sel))) {
-    expect_equal(
-      extract_exp_sel_comp(ermod_bin_exp_sel)[, 2],
-      c(0.000000, -0.6490312, -2.7563957)
-    )
-  } else {
-    expect_equal(
-      extract_exp_sel_comp(ermod_bin_exp_sel)[, 1],
-      c(AUCss_1000 = 0.000000, Cmaxss = -0.6490312, Cminss = -2.7563957)
-    )
-  }
 
   priors <- prior_summary(ermod_bin_exp_sel$l_mod_exposures[[2]])
   expect_equal(priors$prior$scale, 5)
@@ -247,9 +236,31 @@ test_that("Exposure metrics selection", {
   }
 })
 
+test_that("Exposure metrics selection values", {
+  # Exact MCMC values depend on the StanHeaders version rstanarm was
+  # compiled against (changed with StanHeaders 2.39), so they are checked
+  # in CI but not on CRAN.
+  skip_on_cran()
+  if ("model" %in% colnames(extract_exp_sel_comp(ermod_bin_exp_sel))) {
+    expect_equal(
+      extract_exp_sel_comp(ermod_bin_exp_sel)[, 2],
+      c(0.000000, -1.0888682383926, -2.3211636120253)
+    )
+  } else {
+    expect_equal(
+      extract_exp_sel_comp(ermod_bin_exp_sel)[, 1],
+      c(
+        AUCss_1000 = 0.000000, Cmaxss = -1.0888682383926,
+        Cminss = -2.3211636120253
+      )
+    )
+  }
+})
+
 test_that("Full model dev", {
+  skip_on_cran() # Exact MCMC value (see above)
   if (requireNamespace("projpred")) {
-    expect_equal(coef(refm_obj$fit)[[1]], -12.407539)
+    expect_equal(coef(refm_obj$fit)[[1]], -12.5711505052537)
   }
 })
 
@@ -276,8 +287,9 @@ test_that("Variable selection", {
 })
 
 test_that("Final model", {
+  skip_on_cran() # Exact MCMC value (see "Exposure metrics selection values")
   if (requireNamespace("projpred")) {
-    expect_equal(coef(ermod_bin_cov_sel)[[1]], -10.9133063)
+    expect_equal(coef(ermod_bin_cov_sel)[[1]], -10.9328801775907)
   }
 })
 

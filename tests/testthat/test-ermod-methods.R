@@ -63,15 +63,22 @@ ermod_bin_emax <-
 
 
 # Test ------------------------------------------------------------------------
-test_that("as_draws", {
+test_that("as_draws values", {
+  # Exact MCMC values depend on the StanHeaders version rstanarm was
+  # compiled against (changed with StanHeaders 2.39), so they are checked
+  # in CI but not on CRAN.
+  skip_on_cran()
   as_draws_df(ermod_bin)$AUCss_1000[1:10] |>
     expect_equal(
       c(
-        0.5200371, 0.6083116, 0.7032639, 0.8712742, 0.4418383,
-        0.9465231, 1.0348286, 0.5353301, 0.5980297, 0.5244656
+        0.4754345, 0.7375274, 0.3474424, 0.5926166, 0.3224665,
+        0.4510389, 0.4689997, 0.6705878, 0.2983672, 0.9356453
       ),
       tolerance = 0.001
     )
+})
+
+test_that("as_draws", {
   as_draws_df(ermod_emax_w_cov) |>
     names() |>
     expect_equal(c(
@@ -84,12 +91,14 @@ test_that("as_draws", {
 
 # extract_coef_exp_ci
 test_that("extract_coef_exp_ci", {
+  expect_error(extract_coef_exp_ci(ermod_emax_w_cov), "extract_coef_exp_ci")
+
+  skip_on_cran() # Exact MCMC values (see "as_draws values")
   extract_coef_exp_ci(ermod_bin) |>
     expect_equal(
-      c(.lower = 0.1717, .upper = 1.01064),
+      c(.lower = 0.13669, .upper = 1.08237),
       tolerance = 0.001
     )
-  expect_error(extract_coef_exp_ci(ermod_emax_w_cov), "extract_coef_exp_ci")
 })
 
 

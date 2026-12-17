@@ -160,8 +160,13 @@ test_that("sim_er_new_exp_marg", {
   expect_equal(nrow(ersim_new_exp_marg_2), 6 * 200)
   expect_equal(nrow(ersim_new_exp_marg_med_qi), 6)
   expect_equal(nrow(ersim_new_exp_marg_med_qi_2), 6)
-  expect_equal(max(ersim_new_exp_marg_med_qi$.epred), 0.37, tolerance = 0.03)
   expect_equal(ersim_curve_marg_med_qi$AUCss_1000, seq(2, 6, by = 0.4))
+
+  # Exact MCMC values depend on the StanHeaders version rstanarm was
+  # compiled against (changed with StanHeaders 2.39), so they are checked
+  # in CI but not on CRAN.
+  skip_on_cran()
+  expect_equal(max(ersim_new_exp_marg_med_qi$.epred), 0.383, tolerance = 0.03)
 })
 
 test_that("test for errors and warnings", {

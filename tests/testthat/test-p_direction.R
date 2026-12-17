@@ -43,10 +43,14 @@ if (.if_run_ex_p_dir() && .if_run_ex_covsel()) {
   )
 
   test_that("p_direction", {
-    expect_equal(p_direction(ermod_bin_cov_sel, as_num = TRUE), 0.9955)
+    # Exact MCMC values depend on the StanHeaders version rstanarm was
+    # compiled against (changed with StanHeaders 2.39), so they are checked
+    # in CI but not on CRAN.
+    skip_on_cran()
+    expect_equal(p_direction(ermod_bin_cov_sel, as_num = TRUE), 0.99625)
     expect_equal(
       p_direction(ermod_bin_cov_sel, as_num = TRUE, as_p = TRUE),
-      0.009
+      0.0075
     )
   })
 }
