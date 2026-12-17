@@ -163,8 +163,6 @@ ermod_bin <- dev_ermod_bin(
 plot_er_gof(ermod_bin, var_group = "Dose_mg", show_coef_exp = TRUE) *
   # Use log10 scale for exposure, need to use `*` instead of `+`
   xgxr::xgx_scale_x_log10(guide = ggplot2::guide_axis(minor.ticks = TRUE))
-#> Warning: Removed 1 row containing missing values or values outside the scale range
-#> (`geom_point()`).
 
 
 # Customize plot components

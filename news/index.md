@@ -1,6 +1,17 @@
 # Changelog
 
+## BayesERtools 0.2.8
+
+### Tests
+
+- Updated expected values in tests for MCMC results from rstanarm
+  compiled against StanHeaders 2.39. Tests of exact MCMC values are now
+  skipped on CRAN, since they depend on the StanHeaders version rstanarm
+  was built with, and are run in GitHub Actions instead.
+
 ## BayesERtools 0.2.7
+
+CRAN release: 2026-06-30
 
 ### Bug fixes
 

@@ -91,8 +91,8 @@ ermod_bin_exp_sel
 #> 
 #>       model elpd_diff se_diff p_worse diag_diff diag_elpd
 #>  AUCss_1000      0.00    0.00      NA                    
-#>      Cminss     -4.51    3.10    0.93                    
-#>      Cmaxss     -5.04    2.85    0.96                    
+#>      Cminss     -4.49    3.10    0.93                    
+#>      Cmaxss     -5.08    2.85    0.96                    
 #> 
 #> ── Selected model ──
 #> 
@@ -103,7 +103,7 @@ ermod_bin_exp_sel
 #>  predictors:   2
 #> ------
 #>             Median MAD_SD
-#> (Intercept) -2.04   0.22 
+#> (Intercept) -2.04   0.23 
 #> AUCss_1000   0.41   0.07 
 #> ------
 #> * For help interpreting the printed output see ?print.stanreg
@@ -130,7 +130,7 @@ ermod_lin_exp_sel
 #> 
 #>   model elpd_diff se_diff p_worse diag_diff diag_elpd
 #>   AUCss      0.00    0.00      NA                    
-#>  Cmaxss    -13.33    4.52    1.00                    
+#>  Cmaxss    -13.38    4.52    1.00                    
 #> 
 #> ── Selected model ──
 #> 
@@ -141,11 +141,11 @@ ermod_lin_exp_sel
 #>  predictors:   2
 #> ------
 #>             Median MAD_SD
-#> (Intercept) 31.32   2.38 
+#> (Intercept) 31.37   2.19 
 #> AUCss        0.47   0.04 
 #> Auxiliary parameter(s):
 #>       Median MAD_SD
-#> sigma 11.76   0.83 
+#> sigma 11.78   0.85 
 #> ------
 #> * For help interpreting the printed output see ?print.stanreg
 #> * For info on the priors used see ?prior_summary.stanreg

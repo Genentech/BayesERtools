@@ -208,8 +208,6 @@ ersim_med_qi <- sim_er_curve(
 plot_er(ersim_med_qi, show_orig_data = TRUE) +
   # Use log10 scale for exposure
   xgxr::xgx_scale_x_log10(guide = ggplot2::guide_axis(minor.ticks = TRUE))
-#> Warning: Removed 1 row containing missing values or values outside the scale range
-#> (`geom_point()`).
 
 # }
 ```

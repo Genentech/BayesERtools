@@ -149,7 +149,7 @@ er_binary_cov_model
 #>  predictors:   4
 #> ------
 #>             Median MAD_SD
-#> (Intercept) -10.95   1.18
+#> (Intercept) -11.00   1.17
 #> AUCss_1000    0.50   0.09
 #> BHBA1C_5      0.50   0.09
 #> BGLUC         0.74   0.14
@@ -192,12 +192,12 @@ ermod_lin_cov_sel
 #>  predictors:   3
 #> ------
 #>             Median MAD_SD
-#> (Intercept) 6.74   5.62  
+#> (Intercept) 6.83   5.35  
 #> AUCss       0.46   0.04  
-#> BAGE        0.50   0.11  
+#> BAGE        0.50   0.10  
 #> Auxiliary parameter(s):
 #>       Median MAD_SD
-#> sigma 10.66   0.79 
+#> sigma 10.63   0.77 
 #> ------
 #> * For help interpreting the printed output see ?print.stanreg
 #> * For info on the priors used see ?prior_summary.stanreg

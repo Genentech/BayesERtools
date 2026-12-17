@@ -83,21 +83,21 @@ print(metrics_training)
 #> # A tibble: 2 × 3
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
-#> 1 roc_auc     binary         0.735
+#> 1 roc_auc     binary         0.734
 #> 2 mn_log_loss binary         0.516
 print(metrics_test)
 #> # A tibble: 2 × 3
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
-#> 1 roc_auc     binary         0.817
-#> 2 mn_log_loss binary         0.457
+#> 1 roc_auc     binary         0.818
+#> 2 mn_log_loss binary         0.456
 print(metrics_kfold)
 #> # A tibble: 6 × 4
 #>   fold_id .metric     .estimator .estimate
 #>     <int> <chr>       <chr>          <dbl>
-#> 1       1 roc_auc     binary         0.714
-#> 2       2 roc_auc     binary         0.708
-#> 3       3 roc_auc     binary         0.769
+#> 1       1 roc_auc     binary         0.715
+#> 2       2 roc_auc     binary         0.709
+#> 3       3 roc_auc     binary         0.770
 #> 4       1 mn_log_loss binary         0.519
 #> 5       2 mn_log_loss binary         0.527
 #> 6       3 mn_log_loss binary         0.509

@@ -137,17 +137,17 @@ ermod_emax_exp_sel
 #> 
 #>      model elpd_diff se_diff p_worse diag_diff      diag_elpd
 #>   exposure      0.00    0.00      NA                         
-#>  exposure2    -22.38   12.26    0.97   N < 100 1 k_psis > 0.7
+#>  exposure2    -22.56   12.38    0.97   N < 100 1 k_psis > 0.7
 #> 
 #> ── Selected model ──
 #> 
 #> ---- Emax model fit with rstanemax ----
 #>        mean se_mean    sd  2.5%   25%   50%   75%  97.5%   n_eff Rhat
-#> emax  92.12    0.12  6.05 80.32 88.04 92.10 96.16 103.71 2387.80    1
-#> e0     5.68    0.11  4.71 -3.49  2.63  5.76  8.71  15.01 1855.94    1
-#> ec50  75.94    0.47 20.76 43.84 61.18 73.19 87.36 123.55 1932.16    1
+#> emax  91.71    0.11  5.92 80.01 87.84 91.80 95.69 103.07 2715.55    1
+#> e0     5.86    0.10  4.64 -3.16  2.74  5.85  8.97  15.00 2252.09    1
+#> ec50  75.41    0.45 21.10 43.82 60.85 72.27 86.59 124.59 2225.29    1
 #> gamma  1.00     NaN  0.00  1.00  1.00  1.00  1.00   1.00     NaN  NaN
-#> sigma 16.58    0.03  1.64 13.69 15.45 16.44 17.61  20.05 2649.60    1
+#> sigma 16.56    0.03  1.61 13.74 15.43 16.46 17.55  19.95 2676.83    1
 #> * Use `extract_stanfit()` function to extract raw stanfit object
 #> * Use `extract_param()` function to extract posterior draws of key parameters
 #> * Use `plot()` function to visualize model fit

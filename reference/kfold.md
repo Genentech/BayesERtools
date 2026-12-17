@@ -90,6 +90,6 @@ print(cv_results)
 #>            Estimate   SE
 #> elpd_kfold   -254.5 12.2
 #> p_kfold         4.9  1.4
-#> kfoldic       509.0 24.4
+#> kfoldic       508.9 24.4
 # }
 ```

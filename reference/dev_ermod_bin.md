@@ -100,7 +100,7 @@ ermod_bin
 #>  predictors:   3
 #> ------
 #>             Median MAD_SD
-#> (Intercept) -6.95   0.77 
+#> (Intercept) -6.93   0.78 
 #> AUCss_1000   0.45   0.08 
 #> BHBA1C_5     0.58   0.08 
 #> ------
@@ -132,13 +132,13 @@ ermod_lin
 #>  predictors:   4
 #> ------
 #>             Median MAD_SD
-#> (Intercept)  8.49   5.57 
-#> AUCss        0.46   0.03 
-#> SEXM        -4.10   2.12 
+#> (Intercept)  8.43   5.66 
+#> AUCss        0.46   0.04 
+#> SEXM        -4.06   2.06 
 #> BAGE         0.50   0.10 
 #> Auxiliary parameter(s):
 #>       Median MAD_SD
-#> sigma 10.49   0.75 
+#> sigma 10.50   0.75 
 #> ------
 #> * For help interpreting the printed output see ?print.stanreg
 #> * For info on the priors used see ?prior_summary.stanreg
