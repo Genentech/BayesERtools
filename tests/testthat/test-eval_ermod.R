@@ -131,4 +131,31 @@ if (.if_run_ex_eval_mod()) {
     expect_equal(dim(met_emax_training), c(3, 3))
     expect_equal(dim(met_emax_kfold), c(9, 4))
   })
+
+  test_that("Grouped data gives the same evaluation as ungrouped data", {
+    d_test_grouped <- dplyr::group_by(d_test, RACE)
+
+    set.seed(1)
+    met_test <- eval_ermod(ermod_bin, eval_type = "test", newdata = d_test)
+    set.seed(1)
+    met_test_grouped <-
+      eval_ermod(ermod_bin, eval_type = "test", newdata = d_test_grouped)
+    expect_equal(met_test_grouped, met_test)
+
+    d_kfold <- head(d_test, 60)
+    set.seed(1)
+    met_kfold <-
+      eval_ermod(ermod_bin,
+        eval_type = "kfold", newdata = d_kfold, k = 2, seed_kfold = 1
+      ) |>
+      suppressWarnings()
+    set.seed(1)
+    met_kfold_grouped <-
+      eval_ermod(ermod_bin,
+        eval_type = "kfold", newdata = dplyr::group_by(d_kfold, RACE),
+        k = 2, seed_kfold = 1
+      ) |>
+      suppressWarnings()
+    expect_equal(met_kfold_grouped, met_kfold)
+  })
 }

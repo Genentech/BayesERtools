@@ -190,3 +190,21 @@ test_that("test for errors and warnings", {
   ) |>
     expect_warning("n_draws_sim \\(2000\\) is greater than")
 })
+
+test_that("sim_er gives the same draws for grouped and ungrouped newdata", {
+  newdata <- df_er_ae_covsel_test |> dplyr::slice(1:20)
+  cols <- c("ID", ".row", ".draw", ".epred", ".linpred", ".prediction")
+
+  sim <- sim_er(ermod_bin,
+    newdata = newdata, n_draws_sim = 50, seed_sample_draws = 1
+  )
+  sim_grouped <- sim_er(ermod_bin,
+    newdata = dplyr::group_by(newdata, RACE),
+    n_draws_sim = 50, seed_sample_draws = 1
+  )
+
+  expect_identical(
+    as.data.frame(sim_grouped)[cols],
+    as.data.frame(sim)[cols]
+  )
+})

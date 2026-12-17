@@ -94,9 +94,11 @@ eval_ermod <- function(
       dplyr::select(.row, .draw, pred = .epred) |>
       dplyr::group_by(.row)
 
-    d_truth <- data_to_use |>
-      dplyr::mutate(.row = dplyr::row_number()) |>
-      dplyr::select(.row, truth = !!rlang::sym(var_resp))
+    # Number rows by position, ignoring any grouping of the data
+    d_truth <- dplyr::tibble(
+      .row = seq_len(nrow(data_to_use)),
+      truth = data_to_use[[var_resp]]
+    )
   }
 
   # Summarize the predictions
