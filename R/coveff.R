@@ -68,8 +68,10 @@ sim_coveff <- function(
   linpred_draws <-
     .pp_matrix_to_draws_tbl(
       df_for_sim,
-      .linpred =
-        rstantools::posterior_linpred(extract_mod(ermod), newdata = df_for_sim)
+      .linpred = rstantools::posterior_linpred(
+        extract_mod(ermod),
+        newdata = df_for_sim
+      )
     )
 
   linpred_draws_ref <-
